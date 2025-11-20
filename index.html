@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornada Sensorial | Lucca Cafés Especiais</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;350;400;450;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container" id="appContainer">
+        <!-- Notificação Flutuante -->
+        <div class="floating-notification" id="notification">
+            <span id="notificationText"></span>
+        </div>
+
+        <div class="main-content">
+            <!-- Seção de Captura -->
+            <section class="capture-section">
+                <div class="capture-image"></div>
+                <div class="capture-content">
+                    <div class="content-wrapper">
+                        <img src="https://i.imgur.com/wQoTkBx.png" alt="Lucca Cafés Especiais" class="logo">
+                        <h1 class="fade-in">Sua Jornada Sensorial</h1>
+                        <p class="subtitle fade-in">Descubra o café que conversa com seu paladar. Uma experiência personalizada do iniciante ao expert.</p>
+                        
+                        <form id="captureForm">
+                            <div class="form-group">
+                                <label class="form-label" for="name">Nome completo</label>
+                                <input type="text" id="name" class="form-input" required placeholder="Seu nome completo">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="email">E-mail</label>
+                                <input type="email" id="email" class="form-input" required placeholder="seu@email.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="whatsapp">WhatsApp</label>
+                                <input type="tel" id="whatsapp" class="form-input" required placeholder="(41) 99999-9999">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="experience">Nível de experiência</label>
+                                <select id="experience" class="form-select" required>
+                                    <option value="" disabled selected>Selecione</option>
+                                    <option value="iniciante">Iniciante - Quero aprender</option>
+                                    <option value="intermediario">Intermediário - Já conheço o básico</option>
+                                    <option value="avancado">Avançado - Busco nuances</option>
+                                    <option value="expert">Expert - Procuro raridades</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="frequency">Frequência</label>
+                                <select id="frequency" class="form-select" required>
+                                    <option value="" disabled selected>Selecione</option>
+                                    <option value="diario">Diariamente</option>
+                                    <option value="regular">Regularmente</option>
+                                    <option value="fds">Fins de semana</option>
+                                    <option value="social">Ocasiões especiais</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="profile">Preferência de sabor</label>
+                                <select id="profile" class="form-select" required>
+                                    <option value="" disabled selected>Selecione</option>
+                                    <option value="suave">Suave & Delicado</option>
+                                    <option value="frutado">Frutado & Vibrante</option>
+                                    <option value="intenso">Intenso & Encorpado</option>
+                                    <option value="complexo">Complexo & Aventuroso</option>
+                                    <option value="surpresa">Surpreenda-me</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-primary" id="submitBtn">
+                                <span id="btnText">Iniciar Jornada</span>
+                            </button>
+                        </form>
+
+                        <button class="toggle-side" onclick="smoothShowFAQ()">
+                            Saiba mais sobre a experiência
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção FAQ - Minimalista -->
+            <section class="faq-section">
+                <div class="faq-image"></div>
+                <div class="faq-content">
+                    <div class="content-wrapper">
+                        <img src="https://i.imgur.com/wQoTkBx.png" alt="Lucca Cafés Especiais" class="logo">
+                        
+                        <h2 class="fade-in">A Arte do Café Personalizado</h2>
+                        <p class="subtitle fade-in">Para quem busca mais do que uma bebida, mas uma experiência que transforma.</p>
+                        
+                        <!-- Instagram -->
+                        <div class="social-section">
+                            <div class="instagram-handle">
+                                @luccacafesespeciais
+                            </div>
+                        </div>
+
+                        <!-- FAQ -->
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <h3>
+                                Como funciona a curadoria?
+                                <i class="fas fa-chevron-down"></i>
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Analisamos seu perfil sensorial, experiência e preferências para recomendar cafés que evoluem com seu paladar. Do primeiro gole à apreciação avançada.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <h3>
+                                É só para especialistas?
+                                <i class="fas fa-chevron-down"></i>
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Absolutamente não. Criamos jornadas para todos os níveis. Se está começando, guiamos seus primeiros passos. Se já é experiente, desafiamos seu paladar.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <h3>
+                                O que recebo?
+                                <i class="fas fa-chevron-down"></i>
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Recomendações personalizadas, conteúdos sobre seu perfil sensorial, acesso a lotes exclusivos e uma comunidade que compartilha sua paixão.</p>
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+                        
+                        <!-- Benefícios -->
+                        <div class="benefits-section">
+                            <h3 style="margin-bottom: 2rem; color: var(--faq-text); font-weight: 450; text-transform: uppercase; letter-spacing: 0.8px; font-size: 0.85rem; opacity: 0.8;">Para Todos os Caminhos</h3>
+                            
+                            <div style="display: grid; gap: 1.25rem; margin-bottom: 2.5rem;">
+                                <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                                    <div style="color: var(--lucca-orange); font-size: 0.9rem; margin-top: 0.1rem;">—</div>
+                                    <div style="color: #B0B0B0; font-size: 1rem; line-height: 1.5;">Descobrir um novo mundo de sabores</div>
+                                </div>
+                                <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                                    <div style="color: var(--lucca-orange); font-size: 0.9rem; margin-top: 0.1rem;">—</div>
+                                    <div style="color: #B0B0B0; font-size: 1rem; line-height: 1.5;">Evoluir seu paladar e conhecimento</div>
+                                </div>
+                                <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                                    <div style="color: var(--lucca-orange); font-size: 0.9rem; margin-top: 0.1rem;">—</div>
+                                    <div style="color: #B0B0B0; font-size: 1rem; line-height: 1.5;">Experiências autênticas e personalizadas</div>
+                                </div>
+                                <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                                    <div style="color: var(--lucca-orange); font-size: 0.9rem; margin-top: 0.1rem;">—</div>
+                                    <div style="color: #B0B0B0; font-size: 1rem; line-height: 1.5;">Transformar o café em jornada</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+                        
+                        <!-- Mensagem Final -->
+                        <div class="final-message">
+                            <p style="font-style: italic; text-align: center; margin: 2.5rem 0; color: #B0B0B0; line-height: 1.6; font-size: 1.15rem;">
+                                "O café perfeito não é o melhor do mundo, é o que conversa com sua alma."
+                            </p>
+                        </div>
+
+                        <!-- Shop -->
+                        <div class="shop-section">
+                            <a href="https://luccacafes.com.br/cafes" target="_blank" class="btn-shop">
+                                Explorar Cafés
+                            </a>
+                        </div>
+
+                        <button class="toggle-side" onclick="smoothShowCapture()">
+                            Iniciar minha jornada
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
